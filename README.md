@@ -18,4 +18,4 @@ API REST para la tienda My Precious Spa que expone catálogo de joyas con pagina
 - `GET /joyas/filtros?precio_min=25000&precio_max=30000&categoria=aros&metal=plata`: filtrado por parámetros seguros (consultas parametrizadas).
 
 ## Autora
-Trabajo desarrollado por **Johanna Barrientos**.
+Trabajo desarrollado por **Johanna Barrientos**. Desafio Latam 2026
