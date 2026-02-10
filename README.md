@@ -1,38 +1,21 @@
 # API Tienda de Joyas
 
-API REST en Node.js + Express + PostgreSQL con paginacion, filtros y estructura HATEOAS para la tienda My Precious Spa.
+API REST para la tienda My Precious Spa que expone catálogo de joyas con paginación, filtros por precio/categoría/metal y respuestas con estructura HATEOAS. Incluye reporter de requests a archivo de log y consultas parametrizadas para proteger contra SQL Injection.
 
-## Requisitos previos
+## Stack y requisitos
 - Node.js 18+
+- Express
 - PostgreSQL 13+
 
-## Configuracion
-1. Clonar/abrir el proyecto.
-2. Crear base de datos y tabla (psql):
-   ```sql
-   \i sql/setup.sql
-   ```
-3. Copiar `.env.example` a `.env` y ajustar credenciales de PostgreSQL.
-4. Instalar dependencias:
-   ```bash
-   cmd /c npm install
-   ```
+## Puesta en marcha
+1) Crear la base de datos con el script de [sql/setup.sql](sql/setup.sql).
+2) Copiar `.env.example` a `.env` y definir credenciales de PostgreSQL y `PORT`.
+3) Instalar dependencias con `npm install` (en Windows: `cmd /c npm install`).
+4) Levantar en desarrollo con `npm run dev` o en producción con `npm start`.
 
-## Uso
-- Desarrollo: `npm run dev`
-- Produccion: `npm start`
+## Endpoints principales
+- `GET /joyas?limits=3&page=2&order_by=stock_ASC`: catálogo paginado y ordenable en formato HATEOAS.
+- `GET /joyas/filtros?precio_min=25000&precio_max=30000&categoria=aros&metal=plata`: filtrado por parámetros seguros (consultas parametrizadas).
 
-La API usa el puerto definido en `PORT` (default 3000).
-
-### Rutas
-- `GET /joyas?limits=3&page=2&order_by=stock_ASC`
-  - Responde con estructura HATEOAS de las joyas, soporta paginacion y orden.
-- `GET /joyas/filtros?precio_min=25000&precio_max=30000&categoria=aros&metal=plata`
-  - Devuelve joyas filtradas usando consulta parametrizada.
-
-## Middleware de reportes
-Cada request se registra en `logs/requests.log` (se crea automaticamente) indicando metodo, ruta y timestamp.
-
-## Notas
-- Las consultas usan parametros en `/joyas/filtros` para evitar SQL Injection.
-- Usa `try/catch` y middleware de errores para respuestas controladas.
+## Autora
+Trabajo desarrollado por **Johanna Barrientos**.
